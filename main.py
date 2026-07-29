@@ -783,4 +783,30 @@ def confirm_save_instruction(call):
 # --- ЗАПУСК ---
 if __name__ == "__main__":
     print("Бот успешно запущен!")
-    bot.infinity_polling()
+    import os
+from threading import Thread
+from flask import Flask
+
+# Вшитый простой веб-сервер, чтобы Render думал, что это сайт
+app = Flask(__name__)
+
+
+@app.route('/')
+def home():
+  return 'Bot is running!'
+
+
+def run():
+  # Render автоматически передаёт номер порта в переменную окружения PORT
+  port = int(os.environ.get('PORT', 8080))
+  app.run(host='0.0.0.0', port=port)
+
+
+if __name__ == '__main__':
+  # Запускаем веб-сервер в отдельном потоке
+  t = Thread(target=run)
+  t.start()
+
+  print('Бот успешно запущен!')
+  # Запускаем самого бота
+  bot.infinity_polling()
