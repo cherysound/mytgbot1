@@ -4,7 +4,7 @@ import telebot
 from telebot import types
 
 # ==================== НАСТРОЙКИ ====================
-TOKEN = "8973676350:AAGZDSnIU9fXbc4byny8Vmse2-SCxpV3jZ8"  # Токен от @BotFather
+TOKEN = "8973676350:AAGOVbcNj4WA1kLS1-WfQT0Sngv1tJOK388"  # Токен от @BotFather
 ADMIN_ID = 5982697677            # Telegram ID владельца
 
 # Ссылки для кнопки "О боте"
